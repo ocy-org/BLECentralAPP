@@ -30,6 +30,7 @@ ble/
 
 ## 使用步骤
 
+请参考我的博客：https://blog.csdn.net/liangyuna8787/article/details/171947506?spm=1001.2014.3001.5502
 
 ## BLE 关键流程（代码对应）
 
@@ -55,18 +56,3 @@ sendData()                writeCharacteristic 写可写特征
 | CCCD (0x2902) | 写 `0100` 开 Notify，`0200` 开 Indicate；不写收不到推送 |
 | MTU | 默认 23 字节（有效载荷 20 字节），长数据需分包 |
 
-## 常见问题
-
-| 问题 | 原因 / 解决 |
-|---|---|
-| 扫描不到设备 | 权限未授予；对方广播开关未开；只设了 UUID 没设名字且旧版代码过滤了无名设备 |
-| 连接后收不到数据 | 特征没有 Notify 属性；未写 CCCD（看日志有无"已订阅特征"）；发送方没用 Notification 方式 |
-| nRF 显示 CCCD disabled | 断开重连，让 App 重新订阅 |
-| 连接后立刻断开 | 手机 BLE 缓存问题，两边重启蓝牙 |
-| 广播配置报数据超标 | 名字+UUID 超 31 字节，分开放广播包/扫描响应包，或只留名字 |
-
-## 修改目标硬件
-
-连接真实 BLE 模块（如单片机自定义固件）时：
-- 若需按 UUID 过滤/定向读写，在 `onServiceStateChanged()` 中对比
-  `service->serviceUuid()` 与目标 UUID 即可
