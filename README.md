@@ -33,6 +33,7 @@ ble/
 请参考我的博客：https://blog.csdn.net/liangyuna8787/article/details/171947506?spm=1001.2014.3001.5502
 
 ## BLE 关键流程（代码对应）
+<img width="869" height="435" alt="image" src="https://github.com/user-attachments/assets/837ac2ed-c280-434a-b415-10f1aa19e299" />
 
 ```
 startScan() ──权限检查──► DiscoveryAgent.start()
